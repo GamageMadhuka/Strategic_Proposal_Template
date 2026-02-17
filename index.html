@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strategic Proposal - Technical</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        slate: { 850: '#1e293b', 950: '#020617' } // Custom dark shades
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        
+        .chart-container { position: relative; width: 100%; height: 250px; }
+        @media (min-width: 768px) { .chart-container { height: 350px; } }
+
+        .animate-fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Custom Scrollbar for Dark Mode Compatibility */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+        .dark ::-webkit-scrollbar-thumb { background: #475569; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
+
+    <!-- Navigation / Hero -->
+    <header class="bg-white dark:bg-slate-900 shadow-sm sticky top-0 z-50 border-b dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 py-3 sm:py-4 flex justify-between items-center">
+            <div>
+                <h1 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Strategic Proposal</h1>
+                <p class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400">Technical Execution & Optimization</p>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="toggleTheme()" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="Toggle Theme">
+                    <span id="theme-icon" class="text-xl">🌙</span>
+                </button>
+                <div class="text-right hidden sm:block">
+                    <p class="text-sm font-semibold text-emerald-600 dark:text-emerald-400">Wed, Feb 18, 2026</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">10:00 AM - 5:00 PM</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-6 sm:py-8 space-y-8 sm:space-y-12">
+
+        <!-- Executive Summary -->
+        <section id="summary" class="animate-fade-in">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-lg dark:shadow-none dark:border dark:border-slate-800 p-5 sm:p-6 border-l-4 border-blue-600">
+                <h2 class="text-xl sm:text-2xl font-bold mb-4 text-slate-800 dark:text-white">Executive Summary</h2>
+                <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+                    Objective: Deploy a centralized management ecosystem for <strong>100 staff members</strong> ensuring operational efficiency using a customized architecture.
+                </p>
+                
+                <div class="grid md:grid-cols-2 gap-4 sm:gap-6 mt-6">
+                    <div class="bg-slate-50 dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
+                        <h3 class="font-semibold text-red-600 dark:text-red-400 mb-2 flex items-center"><span class="mr-2">🚫</span> Challenge</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Fragmented tools, low visibility, and high admin overhead. Enterprise SaaS is often too complex.</p>
+                    </div>
+                    <div class="bg-emerald-50 dark:bg-slate-800 p-4 rounded-xl border border-emerald-200 dark:border-emerald-900/50">
+                        <h3 class="font-semibold text-emerald-700 dark:text-emerald-400 mb-2 flex items-center"><span class="mr-2">✅</span> Solution</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Custom <strong>Google Workspace Ecosystem</strong> + <strong>Gemini AI</strong>. Streamlines communication & centralizes tasks.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW: Strategic Foundation (Vision, Mission, etc.) -->
+        <section id="foundation" class="animate-fade-in">
+            <div class="mb-4 sm:mb-6">
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-800 dark:text-white">Strategic Foundation</h2>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Core drivers, objectives, and high-level milestones.</p>
+            </div>
+            
+            <div class="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="foundation-grid">
+                <!-- Foundation Cards injected via JS -->
+            </div>
+        </section>
+
+        <!-- Comparative Analysis -->
+        <section id="comparison" class="animate-fade-in">
+            <div class="mb-4 sm:mb-6">
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-800 dark:text-white">Comparative Analysis</h2>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Evaluating technical viability and scalability.</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Text Comparisons -->
+                <div class="lg:col-span-2 grid md:grid-cols-2 gap-4">
+                    <!-- Option 1: Monday.com -->
+                    <div class="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-xl shadow dark:shadow-none dark:border dark:border-slate-800 border-t-4 border-red-400">
+                        <div class="mb-3"><span class="text-[10px] font-bold uppercase text-red-500 bg-red-50 dark:bg-red-900/20 px-2 py-1 rounded">Market Std</span></div>
+                        <h3 class="font-bold text-base sm:text-lg mb-2 dark:text-white">Monday.com</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Enterprise SaaS.</p>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                            <li class="flex justify-between border-b border-slate-100 dark:border-slate-800 pb-1"><span>Adoption:</span> <span class="font-semibold text-orange-500">Medium</span></li>
+                            <li class="flex justify-between border-b border-slate-100 dark:border-slate-800 pb-1"><span>Complexity:</span> <span class="font-semibold text-red-500">High</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Option 2: Bitrix24 -->
+                    <div class="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-xl shadow dark:shadow-none dark:border dark:border-slate-800 border-t-4 border-orange-400">
+                        <div class="mb-3"><span class="text-[10px] font-bold uppercase text-orange-500 bg-orange-50 dark:bg-orange-900/20 px-2 py-1 rounded">Heavy ERP</span></div>
+                        <h3 class="font-bold text-base sm:text-lg mb-2 dark:text-white">Bitrix24</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Comprehensive suite.</p>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                            <li class="flex justify-between border-b border-slate-100 dark:border-slate-800 pb-1"><span>Adoption:</span> <span class="font-semibold text-red-500">Low</span></li>
+                            <li class="flex justify-between border-b border-slate-100 dark:border-slate-800 pb-1"><span>Complexity:</span> <span class="font-semibold text-red-600">V. High</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Option 3: Custom Dev -->
+                    <div class="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-xl shadow dark:shadow-none dark:border dark:border-slate-800 border-t-4 border-slate-400">
+                        <div class="mb-3"><span class="text-[10px] font-bold uppercase text-slate-500 bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded">Custom App</span></div>
+                        <h3 class="font-bold text-base sm:text-lg mb-2 dark:text-white">Custom Dev</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Bespoke web app.</p>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                            <li class="flex justify-between border-b border-slate-100 dark:border-slate-800 pb-1"><span>Adoption:</span> <span class="font-semibold text-green-500">High</span></li>
+                            <li class="flex justify-between border-b border-slate-100 dark:border-slate-800 pb-1"><span>Maint:</span> <span class="font-semibold text-red-500">Heavy</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Option 4: Proposed -->
+                    <div class="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-xl shadow-xl dark:shadow-none dark:border dark:border-emerald-500/50 border-t-4 border-emerald-500 ring-2 ring-emerald-100 dark:ring-emerald-900/30">
+                        <div class="mb-3"><span class="text-[10px] font-bold uppercase text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-900/30 px-2 py-1 rounded">Recommended</span></div>
+                        <h3 class="font-bold text-base sm:text-lg mb-2 text-emerald-800 dark:text-emerald-400">Google + Gemini</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Existing Infra + AI.</p>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                            <li class="flex justify-between border-b border-slate-100 dark:border-slate-800 pb-1"><span>Adoption:</span> <span class="font-semibold text-emerald-600 dark:text-emerald-400">Immediate</span></li>
+                            <li class="flex justify-between border-b border-slate-100 dark:border-slate-800 pb-1"><span>Scale:</span> <span class="font-semibold text-emerald-600 dark:text-emerald-400">Unlimited</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Web Chart -->
+                <div class="lg:col-span-1 bg-white dark:bg-slate-900 p-4 rounded-xl shadow-lg dark:shadow-none dark:border dark:border-slate-800 flex flex-col justify-center">
+                    <h3 class="font-bold text-center text-sm sm:text-base text-slate-700 dark:text-slate-200 mb-4">Strategic Fit</h3>
+                    <div class="chart-container">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                    <p class="text-[10px] text-center text-slate-400 mt-4 italic">5 key dimensions comparison.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Agenda -->
+        <section id="agenda" class="animate-fade-in">
+            <div class="mb-4 sm:mb-6">
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-800 dark:text-white">Workshop Agenda</h2>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Wednesday, Feb 18 • Full Day Session</p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-lg dark:shadow-none dark:border dark:border-slate-800 overflow-hidden">
+                <!-- Tabs -->
+                <div class="flex">
+                    <button id="tab-morning" class="flex-1 py-4 text-center text-xs sm:text-sm font-bold text-white bg-slate-900 dark:bg-slate-800 border-b-2 border-transparent transition-colors" onclick="switchAgenda('morning')">
+                        ☀️ Morning<span class="hidden sm:inline"> Session</span>
+                    </button>
+                    <button id="tab-afternoon" class="flex-1 py-4 text-center text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 bg-slate-200 dark:bg-slate-950 hover:bg-slate-300 dark:hover:bg-slate-800 transition-colors" onclick="switchAgenda('afternoon')">
+                        🌤️ Afternoon<span class="hidden sm:inline"> Session</span>
+                    </button>
+                </div>
+
+                <!-- Content Area -->
+                <div class="p-4 sm:p-6 min-h-[300px]">
+                    <!-- Morning Content -->
+                    <div id="content-morning" class="space-y-6">
+                        <div class="flex flex-col sm:flex-row gap-2 sm:gap-4 items-start">
+                            <div class="bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 font-bold px-3 py-1 rounded text-xs whitespace-nowrap self-start">10:00 AM</div>
+                            <div>
+                                <h3 class="font-bold text-base sm:text-lg dark:text-slate-200">Current State Analysis</h3>
+                                <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm">Mapping workflows.</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-2 sm:gap-4 items-start">
+                            <div class="bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 font-bold px-3 py-1 rounded text-xs whitespace-nowrap self-start">11:00 AM</div>
+                            <div>
+                                <h3 class="font-bold text-base sm:text-lg dark:text-slate-200">Solution Blueprint</h3>
+                                <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm">Demo: The "Google Hack" & AI.</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-2 sm:gap-4 items-start">
+                            <div class="bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 font-bold px-3 py-1 rounded text-xs whitespace-nowrap self-start">12:30 PM</div>
+                            <div>
+                                <h3 class="font-bold text-base sm:text-lg dark:text-slate-200">Current State Optimization</h3>
+                                <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm">Deep dive into bottlenecks.</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-2 sm:gap-4 items-start border-t dark:border-slate-800 pt-4">
+                            <div class="bg-orange-100 dark:bg-orange-900/30 text-orange-800 dark:text-orange-300 font-bold px-3 py-1 rounded text-xs whitespace-nowrap self-start">1:00 PM</div>
+                            <div>
+                                <h3 class="font-bold text-base sm:text-lg dark:text-slate-200">Lunch Break 🍱</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Afternoon Content -->
+                    <div id="content-afternoon" class="space-y-6 hidden">
+                         <div class="flex flex-col sm:flex-row gap-2 sm:gap-4 items-start">
+                            <div class="bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-300 font-bold px-3 py-1 rounded text-xs whitespace-nowrap self-start">1:30 PM</div>
+                            <div>
+                                <h3 class="font-bold text-base sm:text-lg dark:text-slate-200">Implementation Roadmap</h3>
+                                <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm">Phase 1, 2, 3 Execution Plan.</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-2 sm:gap-4 items-start">
+                            <div class="bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-300 font-bold px-3 py-1 rounded text-xs whitespace-nowrap self-start">3:00 PM</div>
+                            <div>
+                                <h3 class="font-bold text-base sm:text-lg dark:text-slate-200">Technical Q&A & Sim</h3>
+                                <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm">Deep dive into hurdles & live workflow simulation.</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-2 sm:gap-4 items-start">
+                            <div class="bg-emerald-100 dark:bg-emerald-900/30 text-emerald-800 dark:text-emerald-300 font-bold px-3 py-1 rounded text-xs whitespace-nowrap self-start">4:30 PM</div>
+                            <div>
+                                <h3 class="font-bold text-base sm:text-lg dark:text-slate-200">Next Steps</h3>
+                                <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm">Deployment plan & champion selection.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Execution Roadmap -->
+        <section id="roadmap" class="animate-fade-in">
+            <div class="mb-4 sm:mb-6">
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-800 dark:text-white">Execution Roadmap Prototype</h2>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Live planning board.</p>
+            </div>
+            
+            <div class="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="roadmap-grid">
+                <!-- Cards injected via JS -->
+            </div>
+        </section>
+
+        <!-- Final CTA -->
+        <section class="bg-slate-900 dark:bg-slate-950 rounded-2xl p-6 sm:p-8 text-center text-white mb-12 border dark:border-slate-800">
+            <h2 class="text-xl sm:text-2xl font-bold mb-4">Ready to Transform?</h2>
+            <div class="grid sm:grid-cols-3 gap-4 max-w-3xl mx-auto text-left bg-slate-800 dark:bg-slate-900 p-4 rounded-lg">
+                <div>
+                    <span class="block text-[10px] text-slate-400">Req 1</span>
+                    <span class="font-semibold text-sm">Org Charts Access</span>
+                </div>
+                <div>
+                    <span class="block text-[10px] text-slate-400">Req 2</span>
+                    <span class="font-semibold text-sm">Restructure Authority</span>
+                </div>
+                <div>
+                    <span class="block text-[10px] text-slate-400">Req 3</span>
+                    <span class="font-semibold text-sm">4 Team Champions</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- THEME LOGIC ---
+        let radarChart;
+        
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            const icon = document.getElementById('theme-icon');
+            icon.textContent = isDark ? '☀️' : '🌙';
+            updateChartTheme(isDark);
+        }
+
+        function updateChartTheme(isDark) {
+            if (!radarChart) return;
+            
+            const textColor = isDark ? '#94a3b8' : '#64748b';
+            const gridColor = isDark ? '#334155' : '#e2e8f0';
+            const angleLineColor = isDark ? '#475569' : '#f1f5f9';
+
+            radarChart.options.scales.r.pointLabels.color = textColor;
+            radarChart.options.scales.r.grid.color = gridColor;
+            radarChart.options.scales.r.angleLines.color = angleLineColor;
+            radarChart.update();
+        }
+
+        function initRadarChart() {
+            const ctx = document.getElementById('radarChart').getContext('2d');
+            radarChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Speed', 'Cost', 'Scale', 'Maint.', 'AI'],
+                    datasets: [
+                        {
+                            label: 'Proposed',
+                            data: [10, 9, 10, 9, 9],
+                            backgroundColor: 'rgba(16, 185, 129, 0.2)',
+                            borderColor: '#10b981',
+                            pointBackgroundColor: '#10b981',
+                            borderWidth: 2
+                        },
+                        {
+                            label: 'Monday.com',
+                            data: [6, 3, 8, 7, 6],
+                            backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                            borderColor: '#ef4444',
+                            pointBackgroundColor: '#ef4444',
+                            borderWidth: 1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { display: true, color: '#f1f5f9' },
+                            grid: { color: '#e2e8f0' },
+                            pointLabels: { font: { size: 10, family: 'Inter' }, color: '#64748b' },
+                            suggestedMin: 0, suggestedMax: 10, ticks: { display: false, stepSize: 2 }
+                        }
+                    },
+                    plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } } }
+                }
+            });
+            // Init with current theme
+            if(window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                document.documentElement.classList.add('dark');
+                document.getElementById('theme-icon').textContent = '☀️';
+                setTimeout(() => updateChartTheme(true), 100);
+            }
+        }
+
+        // --- FOUNDATION DATA ---
+        const foundationData = [
+            {
+                title: "Vision", color: "indigo", borderColor: "border-indigo-500", textColor: "text-indigo-500", darkColor: "text-indigo-400",
+                items: ["Become the #1 Telemarketing Agency in SL", "100% Digital Workflow"]
+            },
+            {
+                title: "Mission", color: "cyan", borderColor: "border-cyan-500", textColor: "text-cyan-500", darkColor: "text-cyan-400",
+                items: ["Empower staff with AI tools", "Zero operational friction"]
+            },
+            {
+                title: "Objectives", color: "amber", borderColor: "border-amber-500", textColor: "text-amber-500", darkColor: "text-amber-400",
+                items: ["Reduce Admin time by 40%", "Increase conversion by 15%"]
+            },
+            {
+                title: "Milestones", color: "rose", borderColor: "border-rose-500", textColor: "text-rose-500", darkColor: "text-rose-400",
+                items: ["Phase 1 Sign-off (Feb 20)", "Pilot Launch (Mar 1)"]
+            }
+        ];
+
+        // --- ROADMAP DATA ---
+        const roadmapPhases = [
+            { 
+                title: "Foundation", month: "Month 1", color: "slate", borderColor: "border-slate-500", textColor: "text-slate-500", darkColor: "text-slate-400",
+                items: ["Workspace Config", "Group Structure", "Dashboard Setup"] 
+            },
+            { 
+                title: "Activation", month: "Month 2", color: "blue", borderColor: "border-blue-500", textColor: "text-blue-500", darkColor: "text-blue-400",
+                items: ["Lead Training", "Pilot (20 Users)", "Debug Workflow"] 
+            },
+            { 
+                title: "Scale", month: "Month 3", color: "emerald", borderColor: "border-emerald-500", textColor: "text-emerald-500", darkColor: "text-emerald-400",
+                items: ["Full Onboarding", "Gemini AI Integration", "SOP Handover"] 
+            },
+            { 
+                title: "Optimization", month: "Month 4-18", color: "purple", borderColor: "border-purple-500", textColor: "text-purple-500", darkColor: "text-purple-400",
+                items: ["Monitoring", "New Staff Support", "Prompt Engineering"] 
+            }
+        ];
+
+        // --- INTERACTION FUNCTIONS ---
+        function switchAgenda(session) {
+            const btnMorning = document.getElementById('tab-morning');
+            const btnAfternoon = document.getElementById('tab-afternoon');
+            const contentMorning = document.getElementById('content-morning');
+            const contentAfternoon = document.getElementById('content-afternoon');
+
+            if (session === 'morning') {
+                contentMorning.classList.remove('hidden');
+                contentAfternoon.classList.add('hidden');
+                
+                btnMorning.className = "flex-1 py-4 text-center text-xs sm:text-sm font-bold text-white bg-slate-900 dark:bg-slate-700 border-b-2 border-transparent transition-colors";
+                btnAfternoon.className = "flex-1 py-4 text-center text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 bg-slate-200 dark:bg-slate-950 hover:bg-slate-300 dark:hover:bg-slate-800 transition-colors";
+
+            } else {
+                contentMorning.classList.add('hidden');
+                contentAfternoon.classList.remove('hidden');
+                
+                btnAfternoon.className = "flex-1 py-4 text-center text-xs sm:text-sm font-bold text-white bg-slate-900 dark:bg-slate-700 border-b-2 border-transparent transition-colors";
+                btnMorning.className = "flex-1 py-4 text-center text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 bg-slate-200 dark:bg-slate-950 hover:bg-slate-300 dark:hover:bg-slate-800 transition-colors";
+            }
+        }
+
+        // --- RENDER FUNCTIONS ---
+        function renderFoundation() {
+            const container = document.getElementById('foundation-grid');
+            container.innerHTML = '';
+            
+            foundationData.forEach((card, index) => {
+                const el = document.createElement('div');
+                el.className = `bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-xl shadow dark:shadow-none dark:border dark:border-slate-800 border-t-4 ${card.borderColor} flex flex-col h-full`;
+                
+                let listItems = card.items.map(item => `<li class="flex items-start"><span class="mr-2 text-slate-400">•</span>${item}</li>`).join('');
+
+                el.innerHTML = `
+                    <h3 class="font-bold text-base sm:text-lg mb-2 dark:text-slate-100 ${card.textColor} dark:${card.darkColor}">${card.title}</h3>
+                    <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 space-y-2 flex-grow mb-4" id="found-list-${index}">
+                        ${listItems}
+                    </ul>
+                    <div class="flex gap-2 mt-auto pt-4 border-t border-slate-100 dark:border-slate-800">
+                        <input type="text" id="found-input-${index}" placeholder="Add..." class="w-full text-sm p-2 border dark:border-slate-700 dark:bg-slate-800 dark:text-white rounded focus:outline-none focus:border-${card.color}-500" onkeypress="handleFoundationEnter(event, ${index})">
+                        <button onclick="addFoundationItem(${index})" class="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 rounded px-3 py-1 text-lg font-bold transition-colors">+</button>
+                    </div>
+                `;
+                container.appendChild(el);
+            });
+        }
+
+        function handleFoundationEnter(e, index) { if (e.key === 'Enter') addFoundationItem(index); }
+
+        function addFoundationItem(index) {
+            const input = document.getElementById(`found-input-${index}`);
+            const val = input.value.trim();
+            if (val) {
+                foundationData[index].items.push(val);
+                renderFoundation();
+            }
+        }
+
+        function renderRoadmap() {
+            const container = document.getElementById('roadmap-grid');
+            container.innerHTML = '';
+
+            roadmapPhases.forEach((phase, index) => {
+                const card = document.createElement('div');
+                card.className = `bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-xl shadow dark:shadow-none dark:border dark:border-slate-800 border-t-4 ${phase.borderColor} flex flex-col h-full`;
+                
+                let listItems = phase.items.map(item => `<li class="flex items-start"><span class="mr-2 text-slate-400">•</span>${item}</li>`).join('');
+
+                card.innerHTML = `
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider ${phase.textColor} dark:${phase.darkColor}">${phase.month}</span>
+                        <div class="h-2 w-2 rounded-full bg-${phase.color}-400"></div>
+                    </div>
+                    <h3 class="font-bold text-base sm:text-lg mb-4 dark:text-slate-100">${phase.title}</h3>
+                    <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 space-y-2 flex-grow mb-4" id="list-${index}">
+                        ${listItems}
+                    </ul>
+                    <div class="flex gap-2 mt-auto pt-4 border-t border-slate-100 dark:border-slate-800">
+                        <input type="text" id="input-${index}" placeholder="Add Item..." class="w-full text-sm p-2 border dark:border-slate-700 dark:bg-slate-800 dark:text-white rounded focus:outline-none focus:border-blue-500" onkeypress="handleEnter(event, ${index})">
+                        <button onclick="addItem(${index})" class="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 rounded px-3 py-1 text-lg font-bold transition-colors">+</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function handleEnter(e, index) { if (e.key === 'Enter') addItem(index); }
+
+        function addItem(index) {
+            const input = document.getElementById(`input-${index}`);
+            const val = input.value.trim();
+            if (val) {
+                roadmapPhases[index].items.push(val);
+                renderRoadmap();
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            switchAgenda('morning');
+            renderFoundation();
+            renderRoadmap();
+            initRadarChart();
+        });
+
+    </script>
+</body>
+</html>
